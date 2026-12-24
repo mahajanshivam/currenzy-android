@@ -50,6 +50,10 @@ gradlePlugin {
             id = libs.plugins.currenzy.android.library.asProvider().get().pluginId
             implementationClass = "AndroidLibraryConventionPlugin"
         }
+        register("hilt") {
+            id = libs.plugins.currenzy.hilt.get().pluginId
+            implementationClass = "HiltConventionPlugin"
+        }
         register("jvmLibrary") {
             id = libs.plugins.currenzy.jvm.library.get().pluginId
             implementationClass = "JvmLibraryConventionPlugin"

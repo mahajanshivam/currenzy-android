@@ -1,6 +1,7 @@
 plugins {
     alias(libs.plugins.currenzy.android.application)
     alias(libs.plugins.currenzy.android.application.compose)
+    alias(libs.plugins.currenzy.hilt)
 }
 
 android {
