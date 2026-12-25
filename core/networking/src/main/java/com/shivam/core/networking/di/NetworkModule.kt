@@ -2,6 +2,7 @@ package com.shivam.core.networking.di
 
 import android.content.Context
 import com.shivam.core.networking.BuildConfig
+import com.shivam.core.networking.api.ExchangeRatesApi
 import com.shivam.core.networking.cache.CacheControlInterceptor
 import com.shivam.core.networking.cache.NetworkCacheConfig
 import com.shivam.core.networking.cache.OfflineCacheInterceptor
@@ -82,6 +83,11 @@ internal object NetworkModule {
         .callFactory(Call.Factory { okHttpClient.get().newCall(it) })
         .addConverterFactory(json.asConverterFactory("application/json; charset=UTF8".toMediaType()))
         .build()
+
+    @Provides
+    @Singleton
+    fun provideExchangeRatesApi(retrofit: Retrofit): ExchangeRatesApi =
+        retrofit.create(ExchangeRatesApi::class.java)
 }
 
 @Module

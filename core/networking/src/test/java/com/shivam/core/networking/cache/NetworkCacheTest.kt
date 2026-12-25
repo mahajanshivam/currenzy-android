@@ -51,13 +51,13 @@ class NetworkCacheTest {
     }
 
     private fun createClient(
-        defaultMaxAge: Duration = 5.minutes,
-        defaultMaxStale: Duration = 7.days,
+        maxAge: Duration = 30.minutes,
+        maxStale: Duration = 7.days,
     ): OkHttpClient {
         val config = NetworkCacheConfig(
             cacheSizeBytes = 2L * 1024L * 1024L,
-            defaultMaxAge = defaultMaxAge,
-            defaultMaxStale = defaultMaxStale,
+            maxAge = maxAge,
+            maxStale = maxStale,
         )
         return OkHttpClient.Builder()
             .cache(Cache(tempFolder.newFolder("http_cache"), config.cacheSizeBytes))

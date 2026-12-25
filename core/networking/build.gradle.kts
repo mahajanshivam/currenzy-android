@@ -1,8 +1,18 @@
+import java.util.Properties
+
 plugins {
     alias(libs.plugins.currenzy.android.library)
     alias(libs.plugins.currenzy.hilt)
     alias(libs.plugins.kotlin.serialization)
 }
+
+val OPEN_EXCHANGE_RATES_APP_ID = "OPEN_EXCHANGE_RATES_APP_ID"
+val localProperties = Properties().apply {
+    rootProject.file("local.properties").takeIf { it.exists() }?.inputStream()?.use(::load)
+}
+val openExchangeRatesAppId: String = localProperties.getProperty(OPEN_EXCHANGE_RATES_APP_ID)
+    ?: providers.environmentVariable(OPEN_EXCHANGE_RATES_APP_ID).orNull
+    ?: ""
 
 android {
     namespace = "com.shivam.core.networking"
@@ -12,8 +22,8 @@ android {
     }
 
     defaultConfig {
-        // Replace with your currency API base URL (must end with '/')
-        buildConfigField("String", "BASE_URL", "\"https://api.currenzy.example/\"")
+        buildConfigField("String", "BASE_URL", "\"https://openexchangerates.org/api/\"")
+        buildConfigField("String", "APP_ID", "\"$openExchangeRatesAppId\"")
     }
 }
 
