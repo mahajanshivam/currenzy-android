@@ -27,4 +27,8 @@ rootProject.name = "Currenzy"
 
 enableFeaturePreview("TYPESAFE_PROJECT_ACCESSORS")
 include(":app")
+include(":core:data")
+include(":core:database")
+include(":core:domain")
 include(":core:networking")
+include(":feature:currency-convertor")

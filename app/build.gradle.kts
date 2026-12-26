@@ -26,7 +26,9 @@ android {
 }
 
 dependencies {
+    implementation(projects.core.data)
     implementation(projects.core.networking)
+    implementation(projects.feature.currencyConvertor)
 
     implementation(libs.androidx.activity.compose)
     implementation(libs.androidx.compose.material3)
