@@ -30,13 +30,12 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
-import com.currenzy.core.domain.model.Currency
+import com.currenzy.currency_convertor.model.CurrencyUiModel
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun CurrencyPickerSheet(
-    currencies: List<Currency>,
-    selectedCode: String,
+    currencies: List<CurrencyUiModel>,
     onSelect: (String) -> Unit,
     onDismiss: () -> Unit,
 ) {
@@ -79,13 +78,12 @@ fun CurrencyPickerSheet(
                 contentPadding = PaddingValues(bottom = 24.dp),
             ) {
                 items(items = filtered, key = { it.code }) { currency ->
-                    val isSelected = currency.code == selectedCode
                     ListItem(
                         headlineContent = {
                             Text(
                                 text = currency.code,
-                                fontWeight = if (isSelected) FontWeight.Bold else FontWeight.Medium,
-                                color = if (isSelected) {
+                                fontWeight = if (currency.isSelected) FontWeight.Bold else FontWeight.Medium,
+                                color = if (currency.isSelected) {
                                     MaterialTheme.colorScheme.primary
                                 } else {
                                     MaterialTheme.colorScheme.onSurface

@@ -1,47 +1,25 @@
 package com.currenzy.currency_convertor
 
-import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.imePadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
-import androidx.compose.foundation.lazy.LazyColumn
-import androidx.compose.foundation.lazy.grid.GridCells
-import androidx.compose.foundation.lazy.grid.LazyGridState
-import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
-import androidx.compose.foundation.lazy.grid.items
 import androidx.compose.foundation.lazy.grid.rememberLazyGridState
-import androidx.compose.foundation.lazy.items
-import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.ArrowDropDown
-import androidx.compose.material.icons.filled.Close
 import androidx.compose.material.icons.filled.Refresh
-import androidx.compose.material.icons.filled.Search
-import androidx.compose.material3.Button
-import androidx.compose.material3.Card
-import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.ExperimentalMaterial3Api
-import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
-import androidx.compose.material3.ListItem
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.ModalBottomSheet
-import androidx.compose.material3.OutlinedCard
-import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.SnackbarHost
 import androidx.compose.material3.SnackbarHostState
@@ -56,18 +34,13 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.text.input.KeyboardType
-import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.tooling.preview.Devices
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import com.currenzy.core.domain.model.ConvertedCurrency
-import com.currenzy.core.domain.model.Currency
-import java.text.NumberFormat
-import java.util.Locale
+import com.currenzy.currency_convertor.model.ConvertedCurrencyUiModel
+import com.currenzy.currency_convertor.model.CurrencyUiModel
 
 @Composable
 fun CurrencyConverterRoute(
@@ -203,7 +176,6 @@ fun CurrencyConverterScreen(
     if (showCurrencyPicker) {
         CurrencyPickerSheet(
             currencies = uiState.currencies,
-            selectedCode = uiState.selectedCurrencyCode,
             onSelect = { code ->
                 onIntent(CurrencyConverterIntent.BaseCurrencySelected(code))
                 showCurrencyPicker = false
@@ -216,18 +188,19 @@ fun CurrencyConverterScreen(
 private val previewState = CurrencyConverterUiState(
     amountInput = "100",
     selectedCurrencyCode = "USD",
+    selectedCurrencyLabel = "USD — United States Dollar",
     currencies = listOf(
-        Currency("USD", "United States Dollar"),
-        Currency("EUR", "Euro"),
-        Currency("INR", "Indian Rupee"),
-        Currency("GBP", "British Pound Sterling"),
-        Currency("JPY", "Japanese Yen"),
+        CurrencyUiModel("USD", "United States Dollar", isSelected = true),
+        CurrencyUiModel("EUR", "Euro"),
+        CurrencyUiModel("INR", "Indian Rupee"),
+        CurrencyUiModel("GBP", "British Pound Sterling"),
+        CurrencyUiModel("JPY", "Japanese Yen"),
     ),
     convertedCurrencies = listOf(
-        ConvertedCurrency("EUR", "Euro", 92.15),
-        ConvertedCurrency("INR", "Indian Rupee", 8342.50),
-        ConvertedCurrency("GBP", "British Pound Sterling", 78.90),
-        ConvertedCurrency("JPY", "Japanese Yen", 15480.00),
+        ConvertedCurrencyUiModel("EUR", "Euro", "92.15"),
+        ConvertedCurrencyUiModel("INR", "Indian Rupee", "8,342.50"),
+        ConvertedCurrencyUiModel("GBP", "British Pound Sterling", "78.90"),
+        ConvertedCurrencyUiModel("JPY", "Japanese Yen", "15,480.00"),
     ),
     isLoading = false,
 )

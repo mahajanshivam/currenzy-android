@@ -29,9 +29,6 @@ fun CurrencyInputPanel(
     onOpenPicker: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
-    val selectedCurrency =
-        uiState.currencies.firstOrNull { it.code == uiState.selectedCurrencyCode }
-
     Column(
         modifier = modifier,
         verticalArrangement = Arrangement.spacedBy(12.dp),
@@ -64,11 +61,7 @@ fun CurrencyInputPanel(
                     )
                     Spacer(Modifier.height(2.dp))
                     Text(
-                        text = if (selectedCurrency != null) {
-                            "${selectedCurrency.code} — ${selectedCurrency.name}"
-                        } else {
-                            uiState.selectedCurrencyCode
-                        },
+                        text = uiState.selectedCurrencyLabel,
                         style = MaterialTheme.typography.titleMedium,
                         maxLines = 1,
                         overflow = TextOverflow.Ellipsis,

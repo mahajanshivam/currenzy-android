@@ -16,28 +16,18 @@ import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
-import com.currenzy.core.domain.model.ConvertedCurrency
-import java.text.NumberFormat
-import java.util.Locale
+import com.currenzy.currency_convertor.model.ConvertedCurrencyUiModel
 
 @Composable
 fun ConvertedCurrencyGrid(
-    items: List<ConvertedCurrency>,
+    items: List<ConvertedCurrencyUiModel>,
     gridState: LazyGridState,
     modifier: Modifier = Modifier,
 ) {
-    val formatter = remember {
-        NumberFormat.getNumberInstance(Locale.getDefault()).apply {
-            minimumFractionDigits = 2
-            maximumFractionDigits = 2
-        }
-    }
-
     LazyVerticalGrid(
         columns = GridCells.Adaptive(minSize = 148.dp),
         state = gridState,
@@ -47,18 +37,14 @@ fun ConvertedCurrencyGrid(
         verticalArrangement = Arrangement.spacedBy(10.dp),
     ) {
         items(items = items, key = { it.code }) { item ->
-            ConvertedCurrencyCard(
-                item = item,
-                formattedAmount = formatter.format(item.convertedAmount),
-            )
+            ConvertedCurrencyCard(item = item)
         }
     }
 }
 
 @Composable
 private fun ConvertedCurrencyCard(
-    item: ConvertedCurrency,
-    formattedAmount: String,
+    item: ConvertedCurrencyUiModel,
     modifier: Modifier = Modifier,
 ) {
     Card(
@@ -85,7 +71,7 @@ private fun ConvertedCurrencyCard(
             )
             Spacer(Modifier.height(4.dp))
             Text(
-                text = formattedAmount,
+                text = item.formattedAmount,
                 style = MaterialTheme.typography.titleLarge,
                 color = MaterialTheme.colorScheme.primary,
                 maxLines = 1,

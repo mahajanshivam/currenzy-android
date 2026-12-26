@@ -4,6 +4,7 @@ import com.currenzy.core.domain.model.Currency
 import com.currenzy.core.domain.model.ExchangeRate
 import com.currenzy.core.domain.repository.CurrencyRepository
 import com.currenzy.core.domain.usecase.ConvertCurrencyUseCase
+import com.currenzy.currency_convertor.model.defaultAmountFormatter
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.flow.Flow
@@ -53,9 +54,11 @@ class CurrencyConverterViewModelTest {
         val collectJob = backgroundScope.launch(testDispatcher) { viewModel.uiState.collect() }
 
         val state = viewModel.uiState.value
+        val formatter = defaultAmountFormatter()
         assertEquals(1, state.convertedCurrencies.size)
         assertEquals("INR", state.convertedCurrencies.first().code)
-        assertEquals(80.0, state.convertedCurrencies.first().convertedAmount, 0.001)
+        assertEquals(formatter.format(80.0), state.convertedCurrencies.first().formattedAmount)
+        assertEquals("USD — United States Dollar", state.selectedCurrencyLabel)
         assertEquals("Offline", state.errorMessage)
 
         viewModel.onIntent(CurrencyConverterIntent.DismissError)
@@ -79,17 +82,19 @@ class CurrencyConverterViewModelTest {
         val viewModel = CurrencyConverterViewModel(repo, ConvertCurrencyUseCase())
         val collectJob = backgroundScope.launch(testDispatcher) { viewModel.uiState.collect() }
 
+        val formatter = defaultAmountFormatter()
         viewModel.onIntent(CurrencyConverterIntent.AmountChanged("20"))
         assertEquals("20", viewModel.uiState.value.amountInput)
-        assertEquals(10.0, viewModel.uiState.value.convertedCurrencies.first().convertedAmount, 0.001)
+        assertEquals(formatter.format(10.0), viewModel.uiState.value.convertedCurrencies.first().formattedAmount)
 
         viewModel.onIntent(CurrencyConverterIntent.AmountChanged("20.1.2"))
         assertEquals("20", viewModel.uiState.value.amountInput)
 
         viewModel.onIntent(CurrencyConverterIntent.BaseCurrencySelected("EUR"))
         assertEquals("EUR", viewModel.uiState.value.selectedCurrencyCode)
+        assertEquals("EUR — Euro", viewModel.uiState.value.selectedCurrencyLabel)
         assertEquals("USD", viewModel.uiState.value.convertedCurrencies.first().code)
-        assertEquals(40.0, viewModel.uiState.value.convertedCurrencies.first().convertedAmount, 0.001)
+        assertEquals(formatter.format(40.0), viewModel.uiState.value.convertedCurrencies.first().formattedAmount)
         collectJob.cancel()
     }
 

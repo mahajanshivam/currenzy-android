@@ -4,6 +4,8 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.currenzy.core.domain.repository.CurrencyRepository
 import com.currenzy.core.domain.usecase.ConvertCurrencyUseCase
+import com.currenzy.currency_convertor.model.defaultAmountFormatter
+import com.currenzy.currency_convertor.model.toUiModel
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
@@ -28,18 +30,27 @@ class CurrencyConverterViewModel @Inject constructor(
         inputState,
     ) { currencies, rates, input ->
         val amount = input.amountInput.toDoubleOrNull() ?: 0.0
-        val converted = convertCurrency(
+        val formatter = defaultAmountFormatter()
+        val currencyUiModels = currencies.map { currency ->
+            currency.toUiModel(isSelected = currency.code == input.selectedCurrencyCode)
+        }
+        val selectedLabel = currencyUiModels
+            .firstOrNull { it.isSelected }
+            ?.displayLabel
+            ?: input.selectedCurrencyCode
+        val convertedUiModels = convertCurrency(
             amount = amount,
             baseCurrencyCode = input.selectedCurrencyCode,
             currencies = currencies,
             rates = rates,
-        )
+        ).map { it.toUiModel(formatter) }
 
         CurrencyConverterUiState(
             amountInput = input.amountInput,
             selectedCurrencyCode = input.selectedCurrencyCode,
-            currencies = currencies,
-            convertedCurrencies = converted,
+            selectedCurrencyLabel = selectedLabel,
+            currencies = currencyUiModels,
+            convertedCurrencies = convertedUiModels,
             isLoading = currencies.isEmpty() && input.isRefreshing,
             isRefreshing = input.isRefreshing,
             errorMessage = input.errorMessage,
