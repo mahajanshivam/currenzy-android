@@ -35,6 +35,7 @@ class CurrencyConverterViewModelTest {
         Dispatchers.resetMain()
     }
 
+    // Shows cached offline currencies even when refresh fails, and clears the error on DismissError.
     @Test
     fun showsCachedOfflineDataEvenWhenRefreshFails() = runTest {
         val repo = FakeCurrencyRepository(
@@ -65,6 +66,7 @@ class CurrencyConverterViewModelTest {
         collectJob.cancel()
     }
 
+    // Recalculates on valid amount or base currency change, and ignores invalid decimal input.
     @Test
     fun updatesAmountAndIgnoresInvalidDecimalInput() = runTest {
         val repo = FakeCurrencyRepository(

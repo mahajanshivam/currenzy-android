@@ -12,6 +12,7 @@ import java.util.Locale
 
 class CurrencyUiModelsTest {
 
+    // Maps a domain Currency into a UI model with formatted display label and selection flag.
     @Test
     fun currencyToUiModel_setsDisplayLabelAndSelection() {
         val usd = Currency("USD", "United States Dollar").toUiModel(isSelected = true)
@@ -23,6 +24,7 @@ class CurrencyUiModelsTest {
         assertFalse(eur.isSelected)
     }
 
+    // Formats converted amounts to 2 decimal places with grouping separators.
     @Test
     fun convertedCurrencyToUiModel_formatsAmountToTwoDecimals() {
         val formatter = defaultAmountFormatter(Locale.US)

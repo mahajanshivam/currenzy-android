@@ -18,6 +18,7 @@ import java.io.IOException
 
 class CurrencyRepositoryImplTest {
 
+    // Fetches currencies and rates from the API, saves them to Room, and exposes them as domain models.
     @Test
     fun refresh_fetchesFromApiAndSavesToDao() = runTest {
         val api = FakeExchangeRatesApi()
@@ -39,6 +40,7 @@ class CurrencyRepositoryImplTest {
         )
     }
 
+    // Returns a failure when the API throws an error without wiping previously saved offline data.
     @Test
     fun refresh_returnsFailureAndPreservesCachedDataWhenApiFails() = runTest {
         val api = FakeExchangeRatesApi(shouldFail = true)

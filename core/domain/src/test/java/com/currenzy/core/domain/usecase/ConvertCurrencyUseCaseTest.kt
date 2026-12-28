@@ -22,6 +22,7 @@ class ConvertCurrencyUseCaseTest {
         ExchangeRate("USD", 1.0),
     )
 
+    // Converts from USD to all other currencies and excludes USD from the result list.
     @Test
     fun convertsFromUsdAndExcludesBaseCurrency() {
         val result = useCase(
@@ -36,6 +37,7 @@ class ConvertCurrencyUseCaseTest {
         assertEquals(800.0, result[1].convertedAmount, 0.001)
     }
 
+    // Converts from a non-USD currency (EUR) to other currencies via USD rates.
     @Test
     fun convertsCrossRatesFromNonUsdBase() {
         val result = useCase(
@@ -46,10 +48,11 @@ class ConvertCurrencyUseCaseTest {
         )
 
         assertEquals(listOf("INR", "USD"), result.map { it.code })
-        assertEquals(1600.0, result[0].convertedAmount, 0.001)
-        assertEquals(20.0, result[1].convertedAmount, 0.001)
+        assertEquals(1600.0, result[0].convertedAmount, 0.001)  // 10 Euros to INR
+        assertEquals(20.0, result[1].convertedAmount, 0.001)    // 10
     }
 
+    // Returns an empty list if the selected base currency has no rate or the amount is negative.
     @Test
     fun returnsEmptyWhenBaseRateMissingOrAmountNegative() {
         assertTrue(useCase(10.0, "GBP", currencies, rates).isEmpty())
