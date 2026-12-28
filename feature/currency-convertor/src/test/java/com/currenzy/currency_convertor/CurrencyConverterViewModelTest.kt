@@ -4,7 +4,6 @@ import com.currenzy.core.domain.model.Currency
 import com.currenzy.core.domain.model.ExchangeRate
 import com.currenzy.core.domain.repository.CurrencyRepository
 import com.currenzy.core.domain.usecase.ConvertCurrencyUseCase
-import com.currenzy.currency_convertor.model.defaultAmountFormatter
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.flow.Flow

@@ -1,4 +1,4 @@
-package com.currenzy.currency_convertor.model
+package com.currenzy.currency_convertor
 
 import com.currenzy.core.domain.model.ConvertedCurrency
 import com.currenzy.core.domain.model.Currency

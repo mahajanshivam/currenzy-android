@@ -1,4 +1,4 @@
-package com.currenzy.currency_convertor
+package com.currenzy.currency_convertor.ui
 
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column

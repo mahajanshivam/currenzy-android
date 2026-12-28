@@ -1,4 +1,4 @@
-package com.currenzy.currency_convertor
+package com.currenzy.currency_convertor.ui
 
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -39,8 +39,11 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import com.currenzy.currency_convertor.model.ConvertedCurrencyUiModel
-import com.currenzy.currency_convertor.model.CurrencyUiModel
+import com.currenzy.currency_convertor.CurrencyConverterIntent
+import com.currenzy.currency_convertor.CurrencyConverterUiState
+import com.currenzy.currency_convertor.CurrencyConverterViewModel
+import com.currenzy.currency_convertor.ConvertedCurrencyUiModel
+import com.currenzy.currency_convertor.CurrencyUiModel
 
 @Composable
 fun CurrencyConverterRoute(
@@ -87,6 +90,9 @@ fun CurrencyConverterScreen(
                             strokeWidth = 2.dp,
                         )
                     } else {
+                        // Refresh button top right corner - in top app bar
+                        // Can be done using swipe refresh, but that is not visible upfront
+                        // this is visible
                         IconButton(onClick = { onIntent(CurrencyConverterIntent.Refresh) }) {
                             Icon(
                                 imageVector = Icons.Default.Refresh,

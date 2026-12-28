@@ -1,4 +1,4 @@
-package com.currenzy.currency_convertor
+package com.currenzy.currency_convertor.ui
 
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -21,6 +21,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
+import com.currenzy.currency_convertor.CurrencyConverterUiState
 
 @Composable
 fun CurrencyInputPanel(

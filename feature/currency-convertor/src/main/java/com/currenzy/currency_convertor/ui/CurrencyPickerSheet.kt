@@ -1,4 +1,4 @@
-package com.currenzy.currency_convertor
+package com.currenzy.currency_convertor.ui
 
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Column
@@ -30,7 +30,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
-import com.currenzy.currency_convertor.model.CurrencyUiModel
+import com.currenzy.currency_convertor.CurrencyUiModel
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -40,6 +40,9 @@ fun CurrencyPickerSheet(
     onDismiss: () -> Unit,
 ) {
     var query by rememberSaveable { mutableStateOf("") }
+
+    // for Search feature inside currency picker
+    // Long list of currencies - better to search than scroll and find
     val filtered = remember(currencies, query) {
         if (query.isBlank()) {
             currencies

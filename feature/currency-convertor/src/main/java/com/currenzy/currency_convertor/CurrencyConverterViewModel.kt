@@ -4,8 +4,6 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.currenzy.core.domain.repository.CurrencyRepository
 import com.currenzy.core.domain.usecase.ConvertCurrencyUseCase
-import com.currenzy.currency_convertor.model.defaultAmountFormatter
-import com.currenzy.currency_convertor.model.toUiModel
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted

@@ -1,8 +1,5 @@
 package com.currenzy.currency_convertor
 
-import com.currenzy.currency_convertor.model.ConvertedCurrencyUiModel
-import com.currenzy.currency_convertor.model.CurrencyUiModel
-
 data class CurrencyConverterUiState(
     val amountInput: String = "1",
     val selectedCurrencyCode: String = "USD",
