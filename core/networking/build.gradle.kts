@@ -1,18 +1,12 @@
-import java.util.Properties
-
 plugins {
     alias(libs.plugins.currenzy.android.library)
     alias(libs.plugins.currenzy.hilt)
     alias(libs.plugins.kotlin.serialization)
 }
 
-val OPEN_EXCHANGE_RATES_APP_ID = "OPEN_EXCHANGE_RATES_APP_ID"
-val localProperties = Properties().apply {
-    rootProject.file("local.properties").takeIf { it.exists() }?.inputStream()?.use(::load)
-}
-val openExchangeRatesAppId: String = localProperties.getProperty(OPEN_EXCHANGE_RATES_APP_ID)
-    ?: providers.environmentVariable(OPEN_EXCHANGE_RATES_APP_ID).orNull
-    ?: ""
+val openExchangeRatesAppId: String = providers.gradleProperty("OPEN_EXCHANGE_RATES_APP_ID")
+    .orElse(providers.environmentVariable("OPEN_EXCHANGE_RATES_APP_ID"))
+    .getOrElse("")
 
 android {
     namespace = "com.shivam.core.networking"

@@ -5,10 +5,6 @@ import com.shivam.core.networking.BuildConfig
 import com.shivam.core.networking.api.ExchangeRatesApi
 import com.shivam.core.networking.cache.CacheControlInterceptor
 import com.shivam.core.networking.cache.NetworkCacheConfig
-import com.shivam.core.networking.cache.OfflineCacheInterceptor
-import com.shivam.core.networking.connectivity.ConnectivityManagerNetworkMonitor
-import com.shivam.core.networking.connectivity.NetworkMonitor
-import dagger.Binds
 import dagger.Lazy
 import dagger.Module
 import dagger.Provides
@@ -53,11 +49,9 @@ internal object NetworkModule {
     @Singleton
     fun provideOkHttpClient(
         cache: Cache,
-        offlineCacheInterceptor: OfflineCacheInterceptor,
         cacheControlInterceptor: CacheControlInterceptor,
     ): OkHttpClient = OkHttpClient.Builder()
         .cache(cache)
-        .addInterceptor(offlineCacheInterceptor)
         .addInterceptor(
             HttpLoggingInterceptor().apply {
                 level = if (BuildConfig.DEBUG) {
@@ -88,13 +82,4 @@ internal object NetworkModule {
     @Singleton
     fun provideExchangeRatesApi(retrofit: Retrofit): ExchangeRatesApi =
         retrofit.create(ExchangeRatesApi::class.java)
-}
-
-@Module
-@InstallIn(SingletonComponent::class)
-internal interface NetworkBindingsModule {
-
-    @Binds
-    @Singleton
-    fun bindNetworkMonitor(impl: ConnectivityManagerNetworkMonitor): NetworkMonitor
 }

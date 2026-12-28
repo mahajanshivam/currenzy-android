@@ -1,6 +1,5 @@
 package com.shivam.core.networking.cache
 
-import com.shivam.core.networking.connectivity.NetworkMonitor
 import com.shivam.core.networking.model.LatestRatesResponse
 import kotlinx.serialization.json.Json
 import mockwebserver3.MockResponse
@@ -22,7 +21,6 @@ import retrofit2.Retrofit
 import retrofit2.converter.kotlinx.serialization.asConverterFactory
 import retrofit2.http.GET
 import kotlin.time.Duration
-import kotlin.time.Duration.Companion.days
 import kotlin.time.Duration.Companion.minutes
 import kotlin.time.Duration.Companion.seconds
 
@@ -32,14 +30,9 @@ class NetworkCacheTest {
     val tempFolder = TemporaryFolder()
 
     private lateinit var server: MockWebServer
-    private var online: Boolean = true
-    private val fakeNetworkMonitor = object : NetworkMonitor {
-        override fun isOnline(): Boolean = online
-    }
 
     @Before
     fun setUp() {
-        online = true
         server = MockWebServer()
         server.start()
     }
@@ -49,18 +42,13 @@ class NetworkCacheTest {
         server.close()
     }
 
-    private fun createClient(
-        maxAge: Duration = 30.minutes,
-        maxStale: Duration = 7.days,
-    ): OkHttpClient {
+    private fun createClient(maxAge: Duration = 30.minutes): OkHttpClient {
         val config = NetworkCacheConfig(
             cacheSizeBytes = 2L * 1024L * 1024L,
             maxAge = maxAge,
-            maxStale = maxStale,
         )
         return OkHttpClient.Builder()
             .cache(Cache(tempFolder.newFolder("http_cache"), config.cacheSizeBytes))
-            .addInterceptor(OfflineCacheInterceptor(fakeNetworkMonitor, config))
             .addNetworkInterceptor(CacheControlInterceptor(config))
             .build()
     }
@@ -106,22 +94,18 @@ class NetworkCacheTest {
     }
 
     @Test
-    fun offlineFallback_servesStaleCacheWhenOffline() {
-        val client = createClient(maxAge = 1.seconds, maxStale = 7.days)
-        server.enqueue(MockResponse.Builder().body("""{"offline":"ok"}""").build())
+    fun doesNotCacheErrorResponses() {
+        val client = createClient(maxAge = 60.seconds)
+        server.enqueue(MockResponse.Builder().code(500).body("Server error").build())
+        server.enqueue(MockResponse.Builder().code(200).body("""{"ok":true}""").build())
 
-        val request = Request.Builder().url(server.url("/currencies.json")).build()
-        client.newCall(request).execute().use { assertEquals("""{"offline":"ok"}""", it.body.string()) }
-
-        Thread.sleep(1_500L)
-        online = false
-
+        val request = Request.Builder().url(server.url("/latest.json")).build()
+        client.newCall(request).execute().use { assertEquals(500, it.code) }
         client.newCall(request).execute().use { response ->
             assertEquals(200, response.code)
-            assertEquals("""{"offline":"ok"}""", response.body.string())
-            assertNotNull(response.cacheResponse)
+            assertEquals("""{"ok":true}""", response.body.string())
         }
-        assertEquals(1, server.requestCount)
+        assertEquals(2, server.requestCount)
     }
 
     @Test
