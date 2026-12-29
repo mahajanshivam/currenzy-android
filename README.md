@@ -18,7 +18,7 @@ Just open the project in Android Studio, let Gradle sync, and run the `app` modu
 
 3. **30-minute refresh limit**
    - OkHttp is configured with a local disk cache and `CacheControlInterceptor` (`:core:networking`), which caches successful GET responses for 30 minutes (`max-age=1800`).
-   - Any refresh within 30 minutes is served from the HTTP cache without hitting the API again.
+   - Normal launches within 30 minutes are served from the HTTP cache without hitting the API again, while tapping the Refresh button passes `Cache-Control: no-cache` to force a fresh fetch on demand.
 
 4. **Picking a currency, entering an amount, and showing converted values**
    - The screen (`:feature:currency-convertor`) lets the user type an amount, choose any base currency from a searchable bottom sheet, and see all converted currencies in an adaptive grid.

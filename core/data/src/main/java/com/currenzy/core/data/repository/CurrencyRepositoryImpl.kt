@@ -29,10 +29,11 @@ internal class CurrencyRepositoryImpl @Inject constructor(
             entities.map { ExchangeRate(code = it.code, rateFromUsd = it.rateFromUsd) }
         }
 
-    override suspend fun refresh(): Result<Unit> = try {
+    override suspend fun refresh(forceRefresh: Boolean): Result<Unit> = try {
+        val cacheControl = if (forceRefresh) "no-cache" else null
         coroutineScope {
-            val currenciesDeferred = async { api.getCurrencies() }
-            val ratesDeferred = async { api.getLatestRates() }
+            val currenciesDeferred = async { api.getCurrencies(cacheControl = cacheControl) }
+            val ratesDeferred = async { api.getLatestRates(cacheControl = cacheControl) }
 
             val currencies = currenciesDeferred.await()
             val ratesResponse = ratesDeferred.await()

@@ -99,6 +99,20 @@ class CurrencyConverterViewModelTest {
         collectJob.cancel()
     }
 
+    // Uses cached refresh on startup and bypasses cache when the Refresh intent is triggered.
+    @Test
+    fun refreshIntent_triggersForceRefresh() = runTest {
+        val repo = FakeCurrencyRepository(
+            initialCurrencies = listOf(Currency("USD", "United States Dollar")),
+            initialRates = listOf(ExchangeRate("USD", 1.0)),
+        )
+
+        val viewModel = CurrencyConverterViewModel(repo, ConvertCurrencyUseCase())
+        viewModel.onIntent(CurrencyConverterIntent.Refresh)
+
+        assertEquals(listOf(false, true), repo.refreshCalls)
+    }
+
     private class FakeCurrencyRepository(
         initialCurrencies: List<Currency>,
         initialRates: List<ExchangeRate>,
@@ -106,9 +120,13 @@ class CurrencyConverterViewModelTest {
     ) : CurrencyRepository {
         private val currencies = MutableStateFlow(initialCurrencies)
         private val rates = MutableStateFlow(initialRates)
+        val refreshCalls = mutableListOf<Boolean>()
 
         override fun observeCurrencies(): Flow<List<Currency>> = currencies
         override fun observeExchangeRates(): Flow<List<ExchangeRate>> = rates
-        override suspend fun refresh(): Result<Unit> = refreshResult
+        override suspend fun refresh(forceRefresh: Boolean): Result<Unit> {
+            refreshCalls += forceRefresh
+            return refreshResult
+        }
     }
 }

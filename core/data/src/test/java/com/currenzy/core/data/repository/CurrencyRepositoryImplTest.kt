@@ -18,7 +18,7 @@ import java.io.IOException
 
 class CurrencyRepositoryImplTest {
 
-    // Fetches currencies and rates from the API, saves them to Room, and exposes them as domain models.
+    // Fetches currencies and rates from the API, saves them to Room, and passes no-cache on forceRefresh.
     @Test
     fun refresh_fetchesFromApiAndSavesToDao() = runTest {
         val api = FakeExchangeRatesApi()
@@ -30,6 +30,10 @@ class CurrencyRepositoryImplTest {
         assertTrue(result.isSuccess)
         assertEquals(1, api.currenciesCalls)
         assertEquals(1, api.ratesCalls)
+        assertEquals(null, api.lastCacheControl)
+
+        repository.refresh(forceRefresh = true)
+        assertEquals("no-cache", api.lastCacheControl)
         assertEquals(
             listOf(Currency("EUR", "Euro"), Currency("USD", "United States Dollar")),
             repository.observeCurrencies().first(),
@@ -64,9 +68,11 @@ class CurrencyRepositoryImplTest {
     ) : ExchangeRatesApi {
         var currenciesCalls = 0
         var ratesCalls = 0
+        var lastCacheControl: String? = null
 
-        override suspend fun getLatestRates(appId: String): LatestRatesResponse {
+        override suspend fun getLatestRates(appId: String, cacheControl: String?): LatestRatesResponse {
             ratesCalls++
+            lastCacheControl = cacheControl
             if (shouldFail) throw IOException("Network error")
             return LatestRatesResponse(
                 timestamp = 1_700_000_000L,
@@ -75,8 +81,9 @@ class CurrencyRepositoryImplTest {
             )
         }
 
-        override suspend fun getCurrencies(): Map<String, String> {
+        override suspend fun getCurrencies(cacheControl: String?): Map<String, String> {
             currenciesCalls++
+            lastCacheControl = cacheControl
             if (shouldFail) throw IOException("Network error")
             return mapOf("EUR" to "Euro", "USD" to "United States Dollar")
         }

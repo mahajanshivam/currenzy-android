@@ -60,7 +60,7 @@ class CurrencyConverterViewModel @Inject constructor(
     )
 
     init {
-        refresh()
+        refresh(forceRefresh = false)
     }
 
     fun onIntent(intent: CurrencyConverterIntent) {
@@ -69,7 +69,7 @@ class CurrencyConverterViewModel @Inject constructor(
             is CurrencyConverterIntent.BaseCurrencySelected -> {
                 inputState.update { it.copy(selectedCurrencyCode = intent.code) }
             }
-            CurrencyConverterIntent.Refresh -> refresh()
+            CurrencyConverterIntent.Refresh -> refresh(forceRefresh = true)
             CurrencyConverterIntent.DismissError -> {
                 inputState.update { it.copy(errorMessage = null) }
             }
@@ -82,11 +82,11 @@ class CurrencyConverterViewModel @Inject constructor(
         }
     }
 
-    private fun refresh() {
+    private fun refresh(forceRefresh: Boolean) {
         if (inputState.value.isRefreshing) return
         viewModelScope.launch {
             inputState.update { it.copy(isRefreshing = true, errorMessage = null) }
-            repository.refresh()
+            repository.refresh(forceRefresh = forceRefresh)
                 .onFailure { error ->
                     inputState.update {
                         it.copy(errorMessage = error.message ?: "Unable to refresh exchange rates")

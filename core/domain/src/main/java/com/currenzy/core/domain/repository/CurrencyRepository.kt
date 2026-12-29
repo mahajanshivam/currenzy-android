@@ -7,5 +7,5 @@ import kotlinx.coroutines.flow.Flow
 interface CurrencyRepository {
     fun observeCurrencies(): Flow<List<Currency>>
     fun observeExchangeRates(): Flow<List<ExchangeRate>>
-    suspend fun refresh(): Result<Unit>
+    suspend fun refresh(forceRefresh: Boolean = false): Result<Unit>
 }
